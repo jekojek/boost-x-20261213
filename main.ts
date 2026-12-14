@@ -43,6 +43,16 @@ if (accounts.size !== 1) {
   console.error('all posts must come from one X account');
   process.exit(1);
 }
+if (accounts.has('makefunai')) {
+  console.error('posts must not come from @makefunai itself');
+  process.exit(1);
+}
+for (const id of postIds) {
+  if (id.length < 10 || id.startsWith('0')) {
+    console.error(`implausible X post id: ${id}`);
+    process.exit(1);
+  }
+}
 if (postIds.size !== posts.length) {
   console.error('posts must be distinct');
   process.exit(1);
